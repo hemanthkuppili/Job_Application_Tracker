@@ -1,262 +1,171 @@
 # Job Application Tracker
 
-A Java Full Stack web application designed to help job seekers manage and track their job applications, company details, interviews, and reminders in one place.
-
 ## Project Overview
 
-The Job Application Tracker helps users organize their job search process. Users can register, log in, add job applications, track application statuses, manage interview schedules, and set reminders.
+The **Job Application Tracker** is a Java-based web application designed to help users manage and track their job applications in one place. Users can register, log in, add job applications, update application details, monitor application statuses, and manage their job search progress.
 
-The application also provides an Admin role to manage users and monitor overall application activity.
+The application provides a simple and organized interface with separate user authentication and database management functionality.
 
-## Technologies Used
+## Features
+
+### User Features
+- User registration and login.
+- Secure session-based authentication.
+- Add new job applications.
+- View all personal job applications.
+- Update job application details.
+- Delete job applications.
+- Track application status.
+- Add remarks and interview updates.
+- Logout functionality.
+
+### Admin Features
+- Initial admin account creation using AdminBootstrap.
+- Admin role management.
+- Role-based access structure.
+
+### Application Status
+Each job application can have one of the following statuses:
+
+- APPLIED
+- INTERVIEW
+- SELECTED
+- REJECTED
+
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Java 17 | Backend programming |
-| JDBC | Database connectivity |
-| Servlets | Request handling |
+| Java | Backend development |
 | JSP | Dynamic web pages |
+| Servlets | Request handling and controllers |
+| JDBC | Database connectivity |
+| MySQL | Database management |
 | HTML5 | Web page structure |
-| CSS3 | Styling |
-| Bootstrap | Responsive UI |
-| JavaScript | Frontend interactions |
-| MySQL 8 | Database |
-| Apache Tomcat 9 | Web server |
+| CSS3 | Styling and responsive design |
+| JSTL | JSP page functionality |
+| Apache Tomcat 9 | Web application server |
 | Eclipse IDE | Development environment |
-| BCrypt | Password hashing |
 
-## Architecture
+## Project Architecture
 
-The project follows the **MVC architecture with DAO and Service layers**.
+The project follows a layered architecture to separate responsibilities and improve maintainability.
 
 ```text
-JSP (View)
+JSP Pages
     |
     v
-Servlet (Controller)
+Controller (Servlets)
     |
     v
 Service Layer
     |
     v
-DAO Interface
-    |
-    v
-DAO Implementation
-    |
-    v
-DBConnection (JDBC)
+DAO Layer
     |
     v
 MySQL Database
 ```
-
-### Architecture Components
-
-- **Model:** Represents application data using Java classes.
-- **View:** Displays the user interface using JSP, HTML and CSS.
-- **Controller:** Handles HTTP requests using Servlets.
-- **Service:** Contains business logic and validation.
-- **DAO:** Performs database operations.
-- **Utility:** Provides reusable helper classes such as database connection, password hashing and input validation.
-- **Exceptions:** Contains custom exception classes for handling application-specific errors.
-- **Filter:** Handles authentication and authorization.
-- **Bootstrap:** Performs application startup initialization.
 
 ## Project Structure
 
 ```text
 Job_Application_Tracker/
 │
-├── .classpath
-├── .project
-├── .settings/
-├── build/
+├── database.sql
 │
-└── src/
-    └── main/
-        ├── java/
-        │   └── com/codegnan/
-        │       │
-        │       ├── DAO/
-        │       │   ├── UserDAO.java
-        │       │   ├── UserDaoImp.java
-        │       │   ├── CompanyDAO.java
-        │       │   ├── CompanyDaoImp.java
-        │       │   ├── JobApplicationDAO.java
-        │       │   ├── JobApplicationDaoImp.java
-        │       │   ├── InterviewDAO.java
-        │       │   ├── InterviewDaoImp.java
-        │       │   ├── ReminderDAO.java
-        │       │   ├── ReminderDaoImp.java
-        │       │   ├── ReportDAO.java
-        │       │   └── ReportDaoImp.java
-        │       │
-        │       ├── filter/
-        │       │   ├── AuthenticationFilter.java
-        │       │   └── AuthorizationFilter.java
-        │       │
-        │       ├── bootstrap/
-        │       │   └── AdminBootstrap.java
-        │       │
-        │       ├── controller/
-        │       │   ├── LoginServlet.java
-        │       │   ├── RegisterServlet.java
-        │       │   ├── LogoutServlet.java
-        │       │   ├── DashboardServlet.java
-        │       │   ├── CompanyServlet.java
-        │       │   ├── JobApplicationServlet.java
-        │       │   ├── InterviewServlet.java
-        │       │   ├── ReminderServlet.java
-        │       │   ├── ProfileServlet.java
-        │       │   ├── ReportServlet.java
-        │       │   └── AdminServlet.java
-        │       │
-        │       ├── exceptions/
-        │       │   ├── DuplicateEmailException.java
-        │       │   ├── InvalidCredentialException.java
-        │       │   ├── JobApplicationException.java
-        │       │   ├── JobApplicationNotFoundException.java
-        │       │   └── UserNotFoundException.java
-        │       │
-        │       ├── model/
-        │       │   ├── User.java
-        │       │   ├── Company.java
-        │       │   ├── JobApplication.java
-        │       │   ├── ApplicationStatusHistory.java
-        │       │   ├── Interview.java
-        │       │   └── Reminder.java
-        │       │
-        │       ├── service/
-        │       │   ├── UserService.java
-        │       │   ├── UserServiceImpl.java
-        │       │   ├── CompanyService.java
-        │       │   ├── CompanyServiceImpl.java
-        │       │   ├── JobApplicationService.java
-        │       │   ├── JobApplicationServiceImpl.java
-        │       │   ├── InterviewService.java
-        │       │   ├── InterviewServiceImpl.java
-        │       │   ├── ReminderService.java
-        │       │   └── ReminderServiceImpl.java
-        │       │
-        │       └── utility/
-        │           ├── DBConnection.java
-        │           ├── PasswordUtil.java
-        │           └── ValidationUtil.java
-        │
-        └── webapp/
-            ├── META-INF/
-            ├── index.jsp
-            ├── login.jsp
-            ├── register.jsp
-            ├── css/
-            │   └── style.css
-            ├── js/
-            │   └── app.js
-            ├── images/
-            │
-            └── WEB-INF/
-                ├── lib/
-                ├── views/
-                │   ├── dashboard.jsp
-                │   ├── admin-dashboard.jsp
-                │   ├── profile.jsp
-                │   ├── error.jsp
-                │   ├── applications/
-                │   ├── companies/
-                │   ├── interviews/
-                │   ├── reminders/
-                │   └── reports/
-                │
-                └── web.xml
+├── src/main/java/com/demo/
+│   │
+│   ├── util/
+│   │   └── DBConnection.java
+│   │
+│   ├── model/
+│   │   ├── User.java
+│   │   └── JobApplication.java
+│   │
+│   ├── exceptions/
+│   │   ├── JobApplicationException.java
+│   │   ├── JobApplicationNotFoundException.java
+│   │   ├── DuplicateJobApplicationException.java
+│   │   ├── DuplicateEmailException.java
+│   │   └── InvalidCredentialsException.java
+│   │
+│   ├── DAO/
+│   │   ├── UserDao.java
+│   │   ├── UserDaoImpl.java
+│   │   ├── JobApplicationDao.java
+│   │   └── JobApplicationDaoImpl.java
+│   │
+│   ├── service/
+│   │   ├── UserService.java
+│   │   ├── UserServiceImpl.java
+│   │   ├── JobApplicationService.java
+│   │   └── JobApplicationServiceImpl.java
+│   │
+│   ├── controller/
+│   │   ├── RegisterServlet.java
+│   │   ├── LoginServlet.java
+│   │   ├── LogoutServlet.java
+│   │   ├── DashboardServlet.java
+│   │   └── JobApplicationServlet.java
+│   │
+│   ├── filter/
+│   │   └── AuthenticationFilter.java
+│   │
+│   └── bootstrap/
+│       └── AdminBootstrap.java
+│
+└── src/main/webapp/
+    ├── index.jsp
+    ├── login.jsp
+    ├── register.jsp
+    ├── css/
+    │   └── style.css
+    └── WEB-INF/
+        ├── web.xml
+        ├── lib/
+        └── views/
+            ├── dashboard.jsp
+            ├── application-list.jsp
+            ├── application-form.jsp
+            ├── user-applications.jsp
+            └── error.jsp
 ```
-
-## Main Features
-
-### 1. User Management
-- User registration.
-- Secure login and logout.
-- Password hashing.
-- Profile management.
-- Session management.
-
-### 2. Job Application Management
-- Add new job applications.
-- View application details.
-- Update application information.
-- Delete applications.
-- Track application status.
-
-### 3. Company Management
-- Add company details.
-- View company information.
-- Update company details.
-- Manage associated job applications.
-
-### 4. Interview Management
-- Schedule interviews.
-- Store interview date and time.
-- Maintain interview details.
-- Track interview status.
-
-### 5. Reminder Management
-- Create reminders.
-- Set reminder dates.
-- Update reminder status.
-- Track follow-up activities.
-
-### 6. Dashboard and Reports
-- View total job applications.
-- Track application statuses.
-- View upcoming interviews.
-- Monitor pending reminders.
-- Generate application reports.
-
-### 7. Admin Management
-- Admin login.
-- View registered users.
-- Manage user accounts.
-- Monitor overall application activity.
 
 ## Database Design
 
-**Database Name:** `job_application_tracker`
+Database name: `job_tracker_db`
 
-The project uses six main MySQL tables:
+### 1. Users Table
 
-| Table | Description |
+Stores user account information.
+
+| Column | Description |
 |---|---|
-| users | Stores user and admin details |
-| companies | Stores company information |
-| job_applications | Stores job application records |
-| application_status_history | Tracks application status changes |
-| interviews | Stores interview schedules |
-| reminders | Stores user reminders |
+| id | Unique user ID |
+| fullname | User's full name |
+| email | Unique email address |
+| password | User password hash |
+| contact | Contact number |
+| role | ADMIN or USER |
 
-### Database Relationships
+### 2. Job Applications Table
 
-- One user can have multiple job applications.
-- One company can have multiple job applications.
-- One job application can have multiple status history records.
-- One job application can have multiple interviews.
-- One user can create multiple reminders.
-- A reminder can optionally be linked to a job application.
+Stores job application details.
 
-## User Roles
+| Column | Description |
+|---|---|
+| id | Unique application ID |
+| user_id | Reference to the user |
+| company | Company name |
+| job_title | Job position |
+| job_type | Employment type |
+| description | Job description |
+| status | Current application status |
+| remarks | Additional notes |
+| created_at | Application creation date |
 
-### Job Seeker
-- Register and log in.
-- Manage personal job applications.
-- Manage company details.
-- Schedule interviews.
-- Create reminders.
-- View personal reports.
-
-### Admin
-- Access the admin dashboard.
-- Manage user accounts.
-- Monitor application activity.
-- View overall reports.
+Each job application is associated with a user through the `user_id` foreign key.
 
 ## Installation and Setup
 
@@ -264,11 +173,12 @@ The project uses six main MySQL tables:
 
 Install the following software:
 
-1. Java JDK 17.
+1. Java JDK.
 2. Eclipse IDE for Enterprise Java and Web Developers.
 3. Apache Tomcat 9.
-4. MySQL Server 8.
-5. MySQL Workbench.
+4. MySQL Server.
+5. MySQL Connector/J.
+6. JSTL library.
 
 ### Step 1: Clone the Repository
 
@@ -280,83 +190,99 @@ git clone https://github.com/your-username/Job_Application_Tracker.git
 
 1. Open Eclipse.
 2. Select File → Import.
-3. Choose Existing Projects into Workspace.
-4. Select the downloaded project folder.
+3. Select Existing Projects into Workspace.
+4. Choose the project folder.
 5. Click Finish.
 
-### Step 3: Configure MySQL
+### Step 3: Configure MySQL Database
 
-Create the database:
-
-```sql
-CREATE DATABASE job_application_tracker;
-```
-
-Create the six database tables using the project's database schema.
+1. Open MySQL Workbench.
+2. Open the `database.sql` file.
+3. Execute the SQL script.
+4. Verify that `job_tracker_db` is created.
 
 ### Step 4: Configure Database Connection
 
-Update the connection details in `DBConnection.java` according to your MySQL configuration.
+Update the database credentials in `DBConnection.java`.
 
-### Step 5: Add Required JAR Files
+```java
+private static final String URL =
+    "jdbc:mysql://localhost:3306/job_tracker_db";
 
-Place the required libraries inside:
+private static final String USER = "root";
 
-```text
-src/main/webapp/WEB-INF/lib/
+private static final String PASSWORD = "your_mysql_password";
 ```
 
-Required libraries:
+Replace the password with your actual MySQL password.
+
+### Step 5: Configure Dependencies
+
+Add the following libraries to the project:
 
 - MySQL Connector/J
-- JSTL
-- jBCrypt
+- JSTL 1.2
 
-Tomcat 9 provides the Servlet API, so a duplicate Servlet API JAR is not required.
+Ensure they are available to the deployed web application.
 
-### Step 6: Run the Project
+### Step 6: Configure Apache Tomcat
 
-1. Configure Apache Tomcat 9 in Eclipse.
-2. Add the project to the Tomcat server.
-3. Start the server.
-4. Open the application in your browser.
+1. Add Apache Tomcat 9 in Eclipse.
+2. Right-click the project.
+3. Select Run As → Run on Server.
+4. Choose Apache Tomcat 9.
+5. Start the application.
+
+### Step 7: Create Admin Account
+
+Run `AdminBootstrap.java` as a Java Application to create the initial administrator account.
+
+Use the configured admin credentials to log in.
+
+**Note:** The bootstrap password must be hashed using the same password-hashing method used by the application before running it.
+
+## Application URL
 
 ```text
 http://localhost:8080/Job_Application_Tracker/
 ```
 
-## Security Features
+## Future Enhancements
 
-- BCrypt password hashing.
-- PreparedStatement for database queries.
-- Session-based authentication.
-- Role-based authorization.
-- Input validation.
-- Custom exception handling.
-- User-specific data access.
+- Dashboard analytics and application statistics.
+- Search and filter job applications.
+- Interview scheduling and reminders.
+- Resume upload functionality.
+- Email notifications.
+- Export job application reports.
+- Advanced admin dashboard.
+- Pagination for application records.
 
 ## Learning Outcomes
 
-Through this project, I am developing practical knowledge of:
+This project demonstrates practical implementation of:
 
-- Core Java and Object-Oriented Programming.
-- JDBC and MySQL database connectivity.
-- Servlet and JSP development.
+- Java OOP concepts.
 - MVC architecture.
-- DAO and Service design patterns.
-- Exception handling.
+- JSP and Servlet integration.
+- JDBC database connectivity.
+- CRUD operations.
+- Session management.
 - Authentication and authorization.
-- Full Stack Java web application development.
+- Exception handling.
+- MySQL relational database design.
 
 ## Author
 
 **Kuppili Hemanth**
 
-- GitHub: [github.com/hemanthkuppili](https://github.com/hemanthkuppili)
-- LinkedIn: [linkedin.com/in/kuppili-hemanth](https://linkedin.com/in/kuppili-hemanth)
+GitHub: https://github.com/hemanthkuppili
+
+LinkedIn: https://linkedin.com/in/kuppili-hemanth
 
 ---
 
 **Project:** Job Application Tracker  
 **Category:** Java Full Stack Web Application  
-**Status:** Development in Progress
+**Backend:** Java, JSP, Servlets, JDBC  
+**Database:** MySQL
