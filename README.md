@@ -167,57 +167,6 @@ Stores job application details.
 
 Each job application is associated with a user through the `user_id` foreign key.
 
-## Installation and Setup
-
-### Prerequisites
-
-Install the following software:
-
-1. Java JDK.
-2. Eclipse IDE for Enterprise Java and Web Developers.
-3. Apache Tomcat 9.
-4. MySQL Server.
-5. MySQL Connector/J.
-6. JSTL library.
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/your-username/Job_Application_Tracker.git
-```
-
-### Step 2: Import into Eclipse
-
-1. Open Eclipse.
-2. Select File → Import.
-3. Select Existing Projects into Workspace.
-4. Choose the project folder.
-5. Click Finish.
-
-### Step 3: Configure MySQL Database
-
-1. Open MySQL Workbench.
-2. Open the `database.sql` file.
-3. Execute the SQL script.
-4. Verify that `job_tracker_db` is created.
-
-### Step 4: Configure Database Connection
-
-Update the database credentials in `DBConnection.java`.
-
-```java
-private static final String URL =
-    "jdbc:mysql://localhost:3306/job_tracker_db";
-
-private static final String USER = "root";
-
-private static final String PASSWORD = "your_mysql_password";
-```
-
-Replace the password with your actual MySQL password.
-
-### Step 5: Configure Dependencies
-
 Add the following libraries to the project:
 
 - MySQL Connector/J
@@ -225,7 +174,7 @@ Add the following libraries to the project:
 
 Ensure they are available to the deployed web application.
 
-### Step 6: Configure Apache Tomcat
+### Step 2: Configure Apache Tomcat
 
 1. Add Apache Tomcat 9 in Eclipse.
 2. Right-click the project.
@@ -233,7 +182,7 @@ Ensure they are available to the deployed web application.
 4. Choose Apache Tomcat 9.
 5. Start the application.
 
-### Step 7: Create Admin Account
+### Step 3: Create Admin Account
 
 Run `AdminBootstrap.java` as a Java Application to create the initial administrator account.
 
